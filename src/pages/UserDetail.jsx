@@ -77,6 +77,11 @@ export default function UserDetail() {
     if (await run('ban', () => api.post('panel/users', { action: 'ban', user_id: u.userId, ban: !u.banned }))) reload(true);
   };
 
+  // Bot egaligini BEPUL o'tkazish ruxsati: tarif talab qilinmaydi, komissiya olinmaydi
+  const toggleFreeTransfer = async (on) => {
+    if (await run('free', () => api.post('panel/users', { action: 'free_transfer', user_id: u.userId, enabled: on, notify: on }))) reload(true);
+  };
+
   return (
     <div className="animate-in space-y-6">
       <PageHeader
@@ -110,6 +115,7 @@ export default function UserDetail() {
             ['Kim taklif qilgan', data.invitedBy ? <Link className="text-brand" to={`/users/${data.invitedBy}`}>{data.invitedBy}</Link> : '—'],
             ['Oxirgi kirish', u.lastSeen || '—'],
             ['Streak', `${num(u.streak)} kun`],
+            ['Bepul bot o\'tkazish', <Switch key="free" checked={!!u.freeTransfer} disabled={busy === 'free'} onChange={toggleFreeTransfer} label={u.freeTransfer ? 'Yoqilgan — tarif va komissiyasiz' : "O'chiq"} />],
           ]} />
         </Card>
       </div>
