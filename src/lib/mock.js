@@ -221,6 +221,21 @@ export async function mockRequest(path, method, body) {
     if (p === 'panel/chat') { const m = { id: Date.now(), kim: 'admin', matn: body.text, sana_label: 'hozir', oqildi: 0 }; msgsFor(body.uid).push(m); return { message: m }; }
     if (p === 'panel/templates') return { message: 'Yangilanish tarqatildi.', summary: { bots: 17, synced: 4, changed: 3, errors: 0 }, failed: [] };
     if (p === 'panel/ai') return { message: 'Saqlandi.', providers: AI.providers };
+    if (p === 'panel/bots' && body.action === 'transfer') {
+      const b = bots.find((x) => x.username === body.bot);
+      if (!b) throw new Error('Bot topilmadi.');
+      const key = String(body.new_owner || '').replace(/^[#@]/, '');
+      const nu = key ? users.find((u) => u.userId === key || u.publicId === key) : users.find((u) => u.userId === b.ownerId);
+      if (!nu) throw new Error(`Bunday foydalanuvchi topilmadi (ID: ${key}).`);
+      b.ownerId = nu.userId;
+      b.adminTg = Number(body.admin_tg) || (/^\d+$/.test(nu.userId) ? Number(nu.userId) : 0);
+      return { message: `@${b.username} yangi egasiga o'tkazildi (namunaviy rejim).`, owner: nu.userId, adminTg: b.adminTg };
+    }
+    if (p === 'panel/users' && body.action === 'free_transfer') {
+      const u = users.find((x) => x.userId === body.user_id);
+      if (u) u.freeTransfer = !!body.enabled;
+      return { message: body.enabled ? "Bepul o'tkazish yoqildi." : "Bepul o'tkazish o'chirildi.", freeTransfer: !!body.enabled };
+    }
     return ok(body?.action === 'balance' ? 'Balans yangilandi.' : undefined);
   }
   switch (p) {
@@ -254,7 +269,7 @@ export async function mockRequest(path, method, body) {
     case 'panel/bots': {
       if (q.bot) {
         const b = bots.find((x) => x.username === q.bot) || bots[0];
-        return { bot: b, owner: users.find((u) => u.userId === b.ownerId), instance: { isTemplate: true, panels: { admin: '#', app: '#' }, stats: { users: 1284, items: 56, orders: 312, revenue: 4820000, pending: 2 } },
+        return { bot: b, owner: users.find((u) => u.userId === b.ownerId), adminTg: b.adminTg ?? (b.id % 4 === 0 ? 0 : Number(b.ownerId) || 0), instance: { isTemplate: true, panels: { admin: '#', app: '#' }, stats: { users: 1284, items: 56, orders: 312, revenue: 4820000, pending: 2 } },
           template: { version: '1.0.0', botVersion: '1.0.0', synced: '2026-11-09 23:22:06', upToDate: b.id % 3 !== 0 },
           limits: { max_users: 5000, monthly_messages: 20000, webapp: true, token_change: true, tezlik: 3 },
           plans: [{ kalit: 'oddiy', nomi: 'Oddiy', narx: 0 }, { kalit: 'standart', nomi: 'Standart', narx: 6000 }, { kalit: 'pro', nomi: 'Pro', narx: 30000 }, { kalit: 'max', nomi: 'Max', narx: 120000 }] };
