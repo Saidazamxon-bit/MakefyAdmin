@@ -26,7 +26,10 @@ export function useApi(path, { interval = 0 } = {}) {
   useEffect(() => {
     if (!interval) return undefined;
     const t = setInterval(() => { if (!document.hidden) load(true); }, interval);
-    return () => clearInterval(t);
+    // Ilovaga/tabga qaytilganda darhol yangilash (telefonda fon rejimidan qaytganda)
+    const onVis = () => { if (!document.hidden) load(true); };
+    document.addEventListener('visibilitychange', onVis);
+    return () => { clearInterval(t); document.removeEventListener('visibilitychange', onVis); };
   }, [interval, load]);
 
   return { data, error, loading, reload: load, setData };

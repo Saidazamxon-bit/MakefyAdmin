@@ -68,7 +68,7 @@ function TransferModal({ bot, owner, adminTg, onClose, onDone }) {
 
 export default function BotDetail() {
   const { bot } = useParams();
-  const { data, error, loading, reload } = useApi(`panel/bots?bot=${encodeURIComponent(bot)}`);
+  const { data, error, loading, reload } = useApi(`panel/bots?bot=${encodeURIComponent(bot)}`, { interval: 30000 });
   const [modal, setModal] = useState(null);
   const [plan, setPlan] = useState('');
   const { confirm } = useFeedback();

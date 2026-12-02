@@ -18,7 +18,7 @@ export default function Bots() {
   const [page, setPage] = useState(1);
   const dq = useDebounced(q);
   const nav = useNavigate();
-  const { data, error, loading, reload } = useApi(`panel/bots${qs({ q: dq, type, status, page })}`);
+  const { data, error, loading, reload } = useApi(`panel/bots${qs({ q: dq, type, status, page })}`, { interval: 60000 });
 
   return (
     <div className="animate-in">
