@@ -18,8 +18,8 @@ const LIMITS = [
 ];
 const FEATURES = [
   ['pay_card', "To'lov: Humo/Uzcard"], ['pay_stars', "To'lov: Telegram Stars"], ['pay_click_payme', "To'lov: Click/Payme"],
-  ['referral', 'Referal tizimi'], ['promo_codes', 'Promo-kodlar'], ['stats_export', 'Statistika eksporti'], ['api_access', 'Statistika API'],
-  ['custom_domain', "Web App'da o'z domeni"], ['branding', '«Makefy bilan» yozuvi'],
+  ['referral', 'Referal tizimi'], ['promo_codes', 'Promo-kodlar'], ['stats_export', 'Statistika eksporti'],
+  ['branding', '«Makefy bilan» yozuvi'],
 ];
 const STATUS = { active: ['Ishlamoqda', 'ok'], expired: ["To'xtatilgan", 'bad'], paused: ["To'xtatilgan (admin)", 'warn'], none: ["Yo'q", 'gray'] };
 const PERIOD = { monthly: 'Oylik', yearly: 'Yillik', free: 'Bepul davr', manual: 'Admin' };
@@ -66,12 +66,12 @@ function PlanEditor({ p, yearlyMonths = 10, onSaved }) {
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <Field label="Statistika">
           <Select value={f.features.stats || 'full'} onChange={(e) => setFt('stats')(e.target.value)}>
-            <option value="full">To'liq</option><option value="export">To'liq + eksport</option><option value="api">To'liq + eksport + API</option>
+            <option value="full">To'liq</option><option value="export">To'liq + eksport</option>
           </Select>
         </Field>
         <Field label="Yordam">
           <Select value={f.features.support || 'chat'} onChange={(e) => setFt('support')(e.target.value)}>
-            <option value="chat">Chat</option><option value="fast">Tezkor</option><option value="personal">Shaxsiy</option>
+            <option value="chat">Chat</option><option value="fast">Tezkor</option>
           </Select>
         </Field>
       </div>
